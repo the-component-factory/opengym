@@ -8,7 +8,7 @@
           "api_token": "API token"
         },
         "data_description": {
-          "url": "The address you open openGym on, for example https://gym.example.com.",
+          "url": "The address you open openGym on in your browser.",
           "api_token": "The API token from openGym. It starts with ogt_."
         },
         "sections": {
@@ -39,7 +39,7 @@
           "url": "URL"
         },
         "data_description": {
-          "url": "The address you open openGym on, for example https://gym.example.com."
+          "url": "The address you open openGym on in your browser."
         },
         "sections": {
           "connection_settings": {
