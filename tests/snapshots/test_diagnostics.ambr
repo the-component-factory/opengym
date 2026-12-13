@@ -1,0 +1,34 @@
+# serializer version: 1
+# name: test_diagnostics
+  dict({
+    'entry_data': dict({
+      'api_token': '**REDACTED**',
+      'url': '**REDACTED**',
+      'verify_ssl': True,
+    }),
+    'profile': dict({
+      'has_target_weight': True,
+      'unit': 'kg',
+      'weight_entries': 2,
+      'workouts': 3,
+    }),
+    'token_info': dict({
+      'token': dict({
+        'expires': '2027-03-13T12:00:00+00:00',
+        'name': '**REDACTED**',
+        'scopes': dict({
+          'bodyweight': 'view',
+          'measurements': 'off',
+          'notes': 'off',
+          'plans': 'off',
+          'workouts': 'view',
+        }),
+        'token_id': 't_8d2e4f6a1b3c',
+      }),
+      'user': dict({
+        'name': '**REDACTED**',
+        'user_id': '**REDACTED**',
+      }),
+    }),
+  })
+# ---

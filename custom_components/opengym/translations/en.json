@@ -1,0 +1,109 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Enter the address of your openGym server and an API token. Make the token in openGym under Settings > Integrations > API tokens. Give it See for Workouts, Body weight or both.",
+        "data": {
+          "url": "URL",
+          "api_token": "API token"
+        },
+        "data_description": {
+          "url": "The address you open openGym on, for example https://gym.example.com.",
+          "api_token": "The API token from openGym. It starts with ogt_."
+        },
+        "sections": {
+          "connection_settings": {
+            "name": "Connection settings",
+            "description": "Change this only if your server uses a self-signed certificate.",
+            "data": {
+              "verify_ssl": "Verify SSL certificate"
+            },
+            "data_description": {
+              "verify_ssl": "Turn this off if openGym uses a self-signed certificate."
+            }
+          }
+        }
+      },
+      "reauth_confirm": {
+        "description": "openGym no longer accepts the API token of {name}. Tokens expire, and they stop working when you revoke them or sign out everywhere. Make a new token in openGym under Settings > Integrations > API tokens.",
+        "data": {
+          "api_token": "API token"
+        },
+        "data_description": {
+          "api_token": "The new API token from openGym. It starts with ogt_."
+        }
+      },
+      "reconfigure": {
+        "description": "Change the address of the openGym server of {name}.",
+        "data": {
+          "url": "URL"
+        },
+        "data_description": {
+          "url": "The address you open openGym on, for example https://gym.example.com."
+        },
+        "sections": {
+          "connection_settings": {
+            "name": "Connection settings",
+            "description": "Change this only if your server uses a self-signed certificate.",
+            "data": {
+              "verify_ssl": "Verify SSL certificate"
+            },
+            "data_description": {
+              "verify_ssl": "Turn this off if openGym uses a self-signed certificate."
+            }
+          }
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect",
+      "invalid_auth": "Invalid authentication",
+      "missing_scopes": "The API token cannot see workouts or body weight. Make a token with See for Workouts, Body weight or both.",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "Service is already configured",
+      "reauth_successful": "Re-authentication was successful",
+      "reconfigure_successful": "Re-configuration was successful",
+      "unique_id_mismatch": "The API token belongs to a different openGym profile. Use a token of the same profile, or add the other profile as a new entry."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "goal_weight": {
+        "name": "Goal weight"
+      },
+      "last_workout": {
+        "name": "Last workout"
+      },
+      "last_workout_duration": {
+        "name": "Last workout duration"
+      },
+      "last_workout_volume": {
+        "name": "Last workout volume"
+      },
+      "token_expiry": {
+        "name": "API token expiry"
+      },
+      "total_workouts": {
+        "name": "Total workouts",
+        "unit_of_measurement": "workouts"
+      },
+      "weight": {
+        "name": "Weight"
+      },
+      "workouts_last_7_days": {
+        "name": "Workouts in the last 7 days",
+        "unit_of_measurement": "workouts"
+      }
+    }
+  },
+  "exceptions": {
+    "invalid_auth": {
+      "message": "openGym does not accept the API token."
+    },
+    "update_failed": {
+      "message": "An error occurred while fetching data from openGym."
+    }
+  }
+}
