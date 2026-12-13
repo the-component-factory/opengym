@@ -196,13 +196,17 @@ wheels = [
 
 [[package]]
 name = "aioopengym"
-version = "0.1.0"
-source = { git = "https://github.com/the-component-factory/python-opengym?rev=6ec956d67c893161b6419ba0839750bbe6f22e30#6ec956d67c893161b6419ba0839750bbe6f22e30" }
+version = "1.0.0"
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiohttp" },
     { name = "mashumaro" },
     { name = "orjson" },
     { name = "yarl" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/18/d8/eb088fa6fa22bf0498bace506406a86fdc5b7bbee883fa8a8e9acb617770/aioopengym-1.0.0.tar.gz", hash = "sha256:51f2655ac94586b30af65315523193e78c14f71bce934879e6a94415ad75b972", size = 8722, upload-time = "2026-12-13T13:22:49.461Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/50/36/2066e3f165f68e845b355ea8ef70b3413e48fbc3d64dd93f26bd2d97ded2/aioopengym-1.0.0-py3-none-any.whl", hash = "sha256:607c5531155bf9cd493da8b0cd503138d653372d89b9e3232a16c534aff9e819", size = 8908, upload-time = "2026-12-13T13:22:47.971Z" },
 ]
 
 [[package]]
@@ -1841,7 +1845,7 @@ dev = [
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "aioopengym", git = "https://github.com/the-component-factory/python-opengym?rev=6ec956d67c893161b6419ba0839750bbe6f22e30" },
+    { name = "aioopengym", specifier = "==1.0.0" },
     { name = "mypy", specifier = "==2.4.1" },
     { name = "pytest-cov", specifier = "==7.1.0" },
     { name = "pytest-homeassistant", specifier = "==2026.12.2" },

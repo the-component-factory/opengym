@@ -78,7 +78,3 @@ known-third-party = ["homeassistant"]
 force-sort-within-sections = true
 split-on-trailing-comma = false
 combine-as-imports = true
-
-[tool.uv.sources]
-# Use the library from Git until aioopengym 1.0.0 is on PyPI.
-aioopengym = { git = "https://github.com/the-component-factory/python-opengym", rev = "6ec956d67c893161b6419ba0839750bbe6f22e30" }
