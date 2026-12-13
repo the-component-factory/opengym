@@ -1,0 +1,27 @@
+{
+  "entity": {
+    "sensor": {
+      "goal_weight": {
+        "default": "mdi:flag-checkered"
+      },
+      "last_workout": {
+        "default": "mdi:dumbbell"
+      },
+      "last_workout_volume": {
+        "default": "mdi:weight-lifter"
+      },
+      "token_expiry": {
+        "default": "mdi:key-chain"
+      },
+      "total_workouts": {
+        "default": "mdi:counter"
+      },
+      "weight": {
+        "default": "mdi:scale-bathroom"
+      },
+      "workouts_last_7_days": {
+        "default": "mdi:calendar-week"
+      }
+    }
+  }
+}
