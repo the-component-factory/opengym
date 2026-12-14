@@ -118,8 +118,34 @@
     "invalid_auth": {
       "message": "openGym does not accept the API token."
     },
+    "log_weight_failed": {
+      "message": "An error occurred while logging the weight in openGym."
+    },
+    "missing_bodyweight_scope": {
+      "message": "The API token may not change the body weight. Make a token with Change directly for Body weight."
+    },
     "update_failed": {
       "message": "An error occurred while fetching data from openGym."
+    }
+  },
+  "services": {
+    "log_weight": {
+      "name": "Log weight",
+      "description": "Adds a weigh-in to the openGym profile. The API token needs Change directly for Body weight.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Profile",
+          "description": "The openGym profile to add the weigh-in to."
+        },
+        "weight": {
+          "name": "Weight",
+          "description": "The body weight, in the unit of the openGym profile."
+        },
+        "time": {
+          "name": "Time",
+          "description": "The time of the weigh-in. Leave empty for now."
+        }
+      }
     }
   }
 }

@@ -25,6 +25,8 @@ Each profile also has a **Workouts** calendar:
 
 Weights use the unit of the openGym profile (kg or lb). openGym dates workouts and weigh-ins in the local time of your phone. A workout or weigh-in dated after today, for example from a device with a wrong clock, does not count.
 
+The **Log weight** action adds a weigh-in to the profile, for example from a smart scale. See [Actions](#actions).
+
 The integration adds only the sensors that the API token can see. A token that can see only body weight gives the weight sensors and no workout sensors.
 
 The integration polls openGym every 5 minutes. Each poll reads the revision of the profile, which is small. It reads the full profile only when the revision changed.
@@ -32,13 +34,13 @@ The integration polls openGym every 5 minutes. Each poll reads the revision of t
 ## Requirements
 
 - An openGym server with API tokens on. This is the default (`API_TOKENS=on`).
-- An API token with **See** (or **Change directly**) for **Workouts**, **Body weight** or both. For planned sessions in the calendar, also give it **See** for **Plans & routines**. The integration only reads.
+- An API token with **See** (or **Change directly**) for **Workouts**, **Body weight** or both. For planned sessions in the calendar, also give it **See** for **Plans & routines**. For the **Log weight** action, give it **Change directly** for **Body weight**. The integration writes nothing else.
 
 ### Make an API token
 
 1. In openGym, go to **Settings** > **Integrations** > **API tokens** and select **New token**.
 2. Give the token a name, for example "Home Assistant".
-3. Set **Workouts**, **Plans & routines** and **Body weight** to **See**. Leave the other categories **Off**.
+3. Set **Workouts**, **Plans & routines** and **Body weight** to **See**. To log weigh-ins from Home Assistant, set **Body weight** to **Change directly**. Leave the other categories **Off**.
 4. Choose how long the token is valid. When it expires, Home Assistant asks for a new token.
 5. Copy the token. openGym shows it only once.
 
@@ -66,11 +68,26 @@ To add more profiles, make a token in each profile and add the integration again
 
 To change the URL later, select the three dots next to the entry, and then select **Reconfigure**.
 
+## Actions
+
+### Log weight
+
+The `opengym.log_weight` action adds a weigh-in to an openGym profile. The API token needs **Change directly** for **Body weight**.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `config_entry_id` | Yes | The openGym profile. |
+| `weight` | Yes | The body weight, in the unit of the profile (kg or lb). |
+| `time` | No | The time of the weigh-in. The default is now. |
+
+The weigh-in shows in openGym like one you enter in the app. A second weigh-in at the same time on the same day replaces the first. When a day has more weigh-ins, the **Daily value** setting of openGym picks the day's weight.
+
 ## Use cases
 
 - Show your weight trend and your goal weight on a dashboard.
 - Get a reminder when you did not train for some days.
 - Turn on the gym playlist or the garage heater on a planned training day, with the calendar state.
+- Log the weight of a smart scale in openGym.
 - Celebrate a finished workout, for example with a light scene or a notification.
 - Get a warning before the API token expires.
 
@@ -96,6 +113,26 @@ automation:
           message: "You did not train for 3 days."
 ```
 
+### Log the weight of a smart scale
+
+```yaml
+automation:
+  - alias: "Log weight in openGym"
+    triggers:
+      - trigger: state
+        entity_id: sensor.bathroom_scale_weight
+    conditions:
+      - condition: template
+        value_template: "{{ trigger.to_state.state | is_number }}"
+    actions:
+      - action: opengym.log_weight
+        data:
+          config_entry_id: YOUR_CONFIG_ENTRY_ID
+          weight: "{{ trigger.to_state.state | float }}"
+```
+
+Select the profile in the action editor to fill in the config entry ID.
+
 ### Warn before the API token expires
 
 ```yaml
@@ -118,7 +155,7 @@ automation:
 
 - The calendar shows planned sessions only for the weekly plan. When a coach week, a rotation or a programme queue decides the order of your sessions, the calendar shows only the workouts you did. That order depends on your past workouts, and openGym does not give it through the API.
 - The calendar does not show the exercises of a routine. The API gives exercise IDs from the openGym exercise library, not their names.
-- The integration does not log weigh-ins or workouts.
+- The integration does not log workouts.
 - Body measurements and notes are not supported.
 - openGym gives a sensor value only after a device synced the profile. Until then, the sensors are unknown.
 
