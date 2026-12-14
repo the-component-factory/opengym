@@ -196,7 +196,7 @@ wheels = [
 
 [[package]]
 name = "aioopengym"
-version = "1.0.0"
+version = "1.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiohttp" },
@@ -204,9 +204,9 @@ dependencies = [
     { name = "orjson" },
     { name = "yarl" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/18/d8/eb088fa6fa22bf0498bace506406a86fdc5b7bbee883fa8a8e9acb617770/aioopengym-1.0.0.tar.gz", hash = "sha256:51f2655ac94586b30af65315523193e78c14f71bce934879e6a94415ad75b972", size = 8722, upload-time = "2026-12-13T13:22:49.461Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/8d/b9/653d8b4179ac46d2f0c102973c7cafa2719341009f9ecb47da38a938d5e4/aioopengym-1.1.0.tar.gz", hash = "sha256:d6b393314a67e48dba17887ce67fd0bc29f566d1467aa326f336251c6180b39f", size = 13311, upload-time = "2026-12-14T00:28:14.725Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/50/36/2066e3f165f68e845b355ea8ef70b3413e48fbc3d64dd93f26bd2d97ded2/aioopengym-1.0.0-py3-none-any.whl", hash = "sha256:607c5531155bf9cd493da8b0cd503138d653372d89b9e3232a16c534aff9e819", size = 8908, upload-time = "2026-12-13T13:22:47.971Z" },
+    { url = "https://files.pythonhosted.org/packages/e9/93/47507f9a143e0e6f6ffb34c7b4681caed6e493fac51227b290e3b6afcf84/aioopengym-1.1.0-py3-none-any.whl", hash = "sha256:91d0731d20e07ca2e2caae957f20a9ef218023608fe1725d551b92279fe82d87", size = 14139, upload-time = "2026-12-14T00:28:13.493Z" },
 ]
 
 [[package]]
@@ -1845,7 +1845,7 @@ dev = [
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "aioopengym", specifier = "==1.0.0" },
+    { name = "aioopengym", specifier = "==1.1.0" },
     { name = "mypy", specifier = "==2.4.1" },
     { name = "pytest-cov", specifier = "==7.1.0" },
     { name = "pytest-homeassistant", specifier = "==2026.12.2" },

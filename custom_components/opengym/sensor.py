@@ -53,6 +53,20 @@ def _last_workout_volume(profile: Profile) -> float | None:
     return workout.volume
 
 
+def _last_workout_personal_records(profile: Profile) -> int | None:
+    if (workout := profile.last_workout(_today())) is None:
+        return None
+    return len(workout.personal_records)
+
+
+def _volume_this_week(profile: Profile) -> float:
+    return sum(
+        workout.volume
+        for workout in profile.workouts_this_week(_today())
+        if workout.volume is not None
+    )
+
+
 def _weight(profile: Profile) -> float | None:
     if (entry := profile.latest_weight(_today())) is None:
         return None
@@ -114,6 +128,29 @@ SENSORS: tuple[OpenGymSensorEntityDescription, ...] = (
         has_weight_unit=True,
         scope_fn=lambda scopes: scopes.workouts,
         value_fn=_last_workout_volume,
+    ),
+    OpenGymSensorEntityDescription(
+        key="last_workout_personal_records",
+        translation_key="last_workout_personal_records",
+        scope_fn=lambda scopes: scopes.workouts,
+        value_fn=_last_workout_personal_records,
+    ),
+    OpenGymSensorEntityDescription(
+        key="workouts_this_week",
+        translation_key="workouts_this_week",
+        state_class=SensorStateClass.MEASUREMENT,
+        scope_fn=lambda scopes: scopes.workouts,
+        value_fn=lambda profile: len(profile.workouts_this_week(_today())),
+    ),
+    OpenGymSensorEntityDescription(
+        key="volume_this_week",
+        translation_key="volume_this_week",
+        device_class=SensorDeviceClass.WEIGHT,
+        state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=0,
+        has_weight_unit=True,
+        scope_fn=lambda scopes: scopes.workouts,
+        value_fn=_volume_this_week,
     ),
     OpenGymSensorEntityDescription(
         key="workouts_last_7_days",

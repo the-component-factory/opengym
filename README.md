@@ -9,8 +9,10 @@ Each openGym profile is one service in Home Assistant, with these sensors:
 - **Weight**: the body weight of the latest weigh-in.
 - **Goal weight**: the goal weight you set in openGym.
 - **Last workout**: when the last finished workout ended.
-- **Last workout duration**: the time from the start to the end of the last workout, in minutes.
+- **Last workout duration**: the time from the start to the end of the last workout, in minutes. It is unknown for an imported workout without a duration.
 - **Last workout volume**: the volume that openGym calculated for the last workout (weight × reps of the checked sets).
+- **Last workout personal records**: the number of personal records set in the last workout.
+- **Workouts this week** and **Volume this week**: the workouts and their total volume from the start of the week up to today. The start of the week is the week start setting of openGym (Monday, Sunday or Saturday).
 - **Workouts in the last 7 days**: the number of workouts from 6 days ago up to today.
 - **Total workouts**: the number of workouts in the history.
 - **API token expiry**: when the API token expires. This is a diagnostic sensor.
