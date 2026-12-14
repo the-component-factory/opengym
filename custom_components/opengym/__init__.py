@@ -10,7 +10,7 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .coordinator import OpenGymConfigEntry, OpenGymCoordinator
 
-PLATFORMS = [Platform.SENSOR]
+PLATFORMS = [Platform.CALENDAR, Platform.SENSOR]
 
 
 def create_client(hass: HomeAssistant, data: Mapping[str, Any]) -> OpenGymClient:

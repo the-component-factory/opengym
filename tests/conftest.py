@@ -7,6 +7,7 @@ from unittest.mock import AsyncMock, patch
 from aioopengym import (
     Profile,
     ProfileResponse,
+    Routine,
     ScopeLevel,
     Token,
     TokenInfo,
@@ -86,6 +87,12 @@ def profile() -> Profile:
             ),
             Workout(workout_id="w_a3", date=date(2026, 11, 20)),
         ],
+        routines=[
+            Routine(routine_id="r_push", name="Push"),
+            Routine(routine_id="r_pull", name="Pull"),
+        ],
+        week={"1": ["r_push"], "3": ["r_pull"], "5": ["r_push"]},
+        day_plan={"2026-12-18": "rest"},
     )
 
 

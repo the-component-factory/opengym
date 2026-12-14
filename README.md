@@ -17,6 +17,12 @@ Each openGym profile is one service in Home Assistant, with these sensors:
 - **Total workouts**: the number of workouts in the history.
 - **API token expiry**: when the API token expires. This is a diagnostic sensor.
 
+Each profile also has a **Workouts** calendar:
+
+- Past days show the workouts you did. A workout with a start and end time is a timed event. An imported workout without a duration is an all-day event.
+- Today and later days show the routines of your plan as all-day events, until you do a workout on that day. A day you set to rest has no event.
+- The calendar state is on while an event runs, so it is on all day on a planned training day.
+
 Weights use the unit of the openGym profile (kg or lb). openGym dates workouts and weigh-ins in the local time of your phone. A workout or weigh-in dated after today, for example from a device with a wrong clock, does not count.
 
 The integration adds only the sensors that the API token can see. A token that can see only body weight gives the weight sensors and no workout sensors.
@@ -26,13 +32,13 @@ The integration polls openGym every 5 minutes. Each poll reads the revision of t
 ## Requirements
 
 - An openGym server with API tokens on. This is the default (`API_TOKENS=on`).
-- An API token with **See** (or **Change directly**) for **Workouts**, **Body weight** or both. The integration only reads.
+- An API token with **See** (or **Change directly**) for **Workouts**, **Body weight** or both. For planned sessions in the calendar, also give it **See** for **Plans & routines**. The integration only reads.
 
 ### Make an API token
 
 1. In openGym, go to **Settings** > **Integrations** > **API tokens** and select **New token**.
 2. Give the token a name, for example "Home Assistant".
-3. Set **Workouts** and **Body weight** to **See**. Leave the other categories **Off**.
+3. Set **Workouts**, **Plans & routines** and **Body weight** to **See**. Leave the other categories **Off**.
 4. Choose how long the token is valid. When it expires, Home Assistant asks for a new token.
 5. Copy the token. openGym shows it only once.
 
@@ -64,6 +70,7 @@ To change the URL later, select the three dots next to the entry, and then selec
 
 - Show your weight trend and your goal weight on a dashboard.
 - Get a reminder when you did not train for some days.
+- Turn on the gym playlist or the garage heater on a planned training day, with the calendar state.
 - Celebrate a finished workout, for example with a light scene or a notification.
 - Get a warning before the API token expires.
 
@@ -109,7 +116,8 @@ automation:
 
 ## Limitations
 
-- The integration does not show today's planned routine. openGym decides it from the weekly plan, moved and pinned sessions, rotations and the coach week, and does not give it through the API.
+- The calendar shows planned sessions only for the weekly plan. When a coach week, a rotation or a programme queue decides the order of your sessions, the calendar shows only the workouts you did. That order depends on your past workouts, and openGym does not give it through the API.
+- The calendar does not show the exercises of a routine. The API gives exercise IDs from the openGym exercise library, not their names.
 - The integration does not log weigh-ins or workouts.
 - Body measurements and notes are not supported.
 - openGym gives a sensor value only after a device synced the profile. Until then, the sensors are unknown.
