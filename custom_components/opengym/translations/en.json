@@ -69,6 +69,11 @@
     }
   },
   "entity": {
+    "calendar": {
+      "workouts": {
+        "name": "Workouts"
+      }
+    },
     "sensor": {
       "goal_weight": {
         "name": "Goal weight"

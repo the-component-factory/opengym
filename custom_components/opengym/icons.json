@@ -1,5 +1,10 @@
 {
   "entity": {
+    "calendar": {
+      "workouts": {
+        "default": "mdi:calendar-month"
+      }
+    },
     "sensor": {
       "goal_weight": {
         "default": "mdi:flag-checkered"

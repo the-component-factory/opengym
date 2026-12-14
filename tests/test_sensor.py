@@ -64,9 +64,11 @@ async def test_entities_follow_scopes(
     entities = er.async_entries_for_config_entry(
         entity_registry, mock_config_entry.entry_id
     )
-    assert {entity.entity_id.removeprefix("sensor.joost_") for entity in entities} == (
-        expected
-    )
+    assert {
+        entity.entity_id.removeprefix("sensor.joost_")
+        for entity in entities
+        if entity.domain == "sensor"
+    } == expected
 
 
 @pytest.mark.parametrize(
