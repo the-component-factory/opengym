@@ -79,6 +79,10 @@
       "last_workout_duration": {
         "name": "Last workout duration"
       },
+      "last_workout_personal_records": {
+        "name": "Last workout personal records",
+        "unit_of_measurement": "records"
+      },
       "last_workout_volume": {
         "name": "Last workout volume"
       },
@@ -89,11 +93,18 @@
         "name": "Total workouts",
         "unit_of_measurement": "workouts"
       },
+      "volume_this_week": {
+        "name": "Volume this week"
+      },
       "weight": {
         "name": "Weight"
       },
       "workouts_last_7_days": {
         "name": "Workouts in the last 7 days",
+        "unit_of_measurement": "workouts"
+      },
+      "workouts_this_week": {
+        "name": "Workouts this week",
         "unit_of_measurement": "workouts"
       }
     }

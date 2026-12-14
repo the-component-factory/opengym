@@ -7,6 +7,9 @@
       "last_workout": {
         "default": "mdi:dumbbell"
       },
+      "last_workout_personal_records": {
+        "default": "mdi:trophy"
+      },
       "last_workout_volume": {
         "default": "mdi:weight-lifter"
       },
@@ -16,11 +19,17 @@
       "total_workouts": {
         "default": "mdi:counter"
       },
+      "volume_this_week": {
+        "default": "mdi:weight-lifter"
+      },
       "weight": {
         "default": "mdi:scale-bathroom"
       },
       "workouts_last_7_days": {
         "default": "mdi:calendar-week"
+      },
+      "workouts_this_week": {
+        "default": "mdi:calendar-check"
       }
     }
   }

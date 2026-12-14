@@ -1,6 +1,6 @@
 """Tests for the openGym sensors."""
 
-from datetime import date
+from datetime import UTC, date, datetime
 from unittest.mock import AsyncMock, patch
 
 from aioopengym import Profile, ScopeLevel, TokenScopes, WeightUnit, Workout
@@ -42,6 +42,9 @@ async def test_entities(
                 "last_workout",
                 "last_workout_duration",
                 "last_workout_volume",
+                "last_workout_personal_records",
+                "workouts_this_week",
+                "volume_this_week",
                 "workouts_in_the_last_7_days",
                 "total_workouts",
                 "api_token_expiry",
@@ -98,6 +101,42 @@ async def test_no_workouts(
 ) -> None:
     """Test a profile without workouts."""
     await setup_integration(hass, mock_config_entry)
-    for key in ("last_workout", "last_workout_duration", "last_workout_volume"):
+    for key in (
+        "last_workout",
+        "last_workout_duration",
+        "last_workout_volume",
+        "last_workout_personal_records",
+    ):
         assert hass.states.get(f"sensor.joost_{key}").state == STATE_UNKNOWN
-    assert hass.states.get("sensor.joost_total_workouts").state == "0"
+    for key in ("total_workouts", "workouts_this_week", "volume_this_week"):
+        assert hass.states.get(f"sensor.joost_{key}").state == "0"
+
+
+@pytest.mark.parametrize(
+    "profile",
+    [
+        Profile(
+            workouts=[
+                Workout(
+                    date=date(2026, 12, 12),
+                    start=datetime(2026, 12, 12, 9, 0, tzinfo=UTC),
+                    end=datetime(2026, 12, 12, 9, 0, tzinfo=UTC),
+                    volume=2079,
+                ),
+                Workout(date=date(2026, 12, 7), volume=1000),
+                Workout(date=date(2026, 12, 10)),
+                Workout(date=date(2026, 12, 6), volume=500),
+            ]
+        )
+    ],
+)
+@pytest.mark.usefixtures("mock_opengym_client")
+async def test_imported_workouts(
+    hass: HomeAssistant, mock_config_entry: MockConfigEntry
+) -> None:
+    """Test imported workouts: no duration, and a week from Monday."""
+    await setup_integration(hass, mock_config_entry)
+    duration = hass.states.get("sensor.joost_last_workout_duration")
+    assert duration.state == STATE_UNKNOWN
+    assert hass.states.get("sensor.joost_workouts_this_week").state == "3"
+    assert hass.states.get("sensor.joost_volume_this_week").state == "3079"
